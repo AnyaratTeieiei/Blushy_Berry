@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blushy Berry - สตอเบอร์รี่นมสด (โฉมใหม่!)</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- 4. เพิ่ม Keyframe Animation --- */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* --- General Styles --- */
+        body {
+            /* 1. ใช้ฟอนต์ Kanit */
+            font-family: 'Kanit', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #fff0f6; /* สีพื้นหลังชมพูอ่อนมากๆ */
+            color: #444;
+            line-height: 1.7;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        h1, h2, h3 {
+            color: #d6336c; /* สีชมพูเข้ม */
+            font-weight: 600;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-top: 10px;
+            margin-bottom: 40px;
+        }
+
+        /* --- Header --- */
+        header {
+            background: linear-gradient(135deg, #f06595, #d6336c); /* ไล่สี Gradient */
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            border-bottom-left-radius: 20px;
+            border-bottom-right-radius: 20px;
+            box-shadow: 0 4px 15px rgba(214, 51, 108, 0.3);
+        }
+        header h1 {
+            margin: 0;
+            font-size: 3rem;
+            color: white;
+            font-weight: 700;
+        }
+        header p {
+            font-size: 1.25rem;
+            opacity: 0.95;
+            margin: 5px 0 0 0;
+        }
+
+        /* --- 2. ดีไซน์แบบ Card --- */
+        .content-card {
+            background-color: #ffffff;
+            margin: 30px 0;
+            padding: 30px 35px;
+            border-radius: 16px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            /* 4. ใช้ Animation */
+            animation: fadeInUp 0.7s ease-out;
+        }
+
+        #about p {
+            font-size: 1.1rem;
+            color: #555;
+        }
+
+        /* --- Ingredients Grid --- */
+        .ingredient-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        /* 3. Hover Effect (การ์ดวัตถุดิบ) */
+        .ingredient-card {
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden; /* สำคัญมาก: สำหรับบังส่วนที่ซูมเกิน */
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            
+            /* 4. ใช้ Animation + Stagger (หน่วงเวลา) */
+            opacity: 0; /* ซ่อนไว้ก่อน */
+            animation: fadeInUp 0.7s ease-out forwards; /* forwards = ค้างไว้หลังจบ */
+        }
+        
+        /* 4. ตั้งค่าหน่วงเวลาให้แสดงทีละใบ */
+        .ingredient-card:nth-child(1) { animation-delay: 0.2s; }
+        .ingredient-card:nth-child(2) { animation-delay: 0.4s; }
+        .ingredient-card:nth-child(3) { animation-delay: 0.6s; }
+
+        .ingredient-card .img-container {
+            width: 100%;
+            height: 250px;
+            overflow: hidden; /* สำคัญ: สำหรับซ่อนรูปที่ซูม */
+        }
+
+        .ingredient-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.4s ease; /* 3. เอฟเฟกต์ตอนซูม */
+        }
+
+        .ingredient-card h3 {
+            padding: 20px 15px;
+            margin: 0;
+            font-size: 1.15rem;
+            font-weight: 600;
+            background-color: #fdf2f2;
+        }
+
+        /* 3. ลูกเล่นตอนเอาเมาส์ชี้ */
+        .ingredient-card:hover {
+            transform: translateY(-10px); /* ลอยขึ้น */
+            box-shadow: 0 12px 30px rgba(214, 51, 108, 0.2); /* เพิ่มเงาสีชมพู */
+        }
+
+        .ingredient-card:hover img {
+            transform: scale(1.1); /* ซูมรูป 10% */
+        }
+
+        /* --- Benefits List --- */
+        .benefit-item {
+            margin-bottom: 25px;
+            border-left: 4px solid #f06595;
+            padding-left: 20px;
+            /* 4. ใช้ Animation + หน่วงเวลา */
+            opacity: 0;
+            animation: fadeInUp 0.7s ease-out forwards;
+        }
+
+        .benefit-item:nth-of-type(1) { animation-delay: 0.8s; }
+        .benefit-item:nth-of-type(2) { animation-delay: 1.0s; }
+        .benefit-item:nth-of-type(3) { animation-delay: 1.2s; }
+
+
+        .benefit-item h3 {
+            font-size: 1.4rem;
+            color: #c2255c;
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+
+        .benefit-item ul {
+            list-style-type: '🍓';
+            padding-left: 30px;
+            margin: 0;
+        }
+
+        .benefit-item li {
+            padding-left: 10px;
+            margin-bottom: 8px;
+            font-size: 1.05rem;
+        }
+
+        /* --- Footer --- */
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 30px;
+            background-color: #333;
+            color: #bbb;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Blushy Berry</h1>
+        <p>สตอเบอร์รี่นมสด เพื่อผู้แพ้แลคโตสและคนรักสุขภาพ</p>
+    </header>
+
+    <main class="container">
+
+        <section id="about" class="content-card">
+            <h2>แนวคิดของเรา</h2>
+            <p>
+                จากการสำรวจเเละศึกษางานวิจัยจากหลายเเหล่งทางบริษัท Blushy Berry ได้ข้อมูลมาว่า มีกลุ่มผู้เเพ้น้ำตาลเเลคโตสที่มีอยู่ในนมวัว ในประเทศไทยนั้นมีจำนวนมาก นอกจากเรื่องของการเเพ้เเลคโตส ทางบริษัทของเรายังได้ศึกษาข้อมูลเพิ่มเติมเกี่ยวกับกลุ่มคนที่รักสุขภาพ ซึ่งได้ข้อมูลมาว่ากลุ่มคนที่รักสุขภาพจะเลือกทานอาหารที่ดีต่อสุขภาพ โดยเฉพาะการเลือกทานอาหารที่ทำให้เพิ่มไขมันเเละอาหารที่เพิ่มน้ำตาลให้ร่างกายเกินกว่าที่ร่างกายต้องการ
+            </p>
+            <p>
+                ดังนั้นทางบริษัทของเรามีวัตถุประสงค์ที่ต้องการทำสตอเบอร์รี่นมสดให้เเก่กลุ่มผู้เเพ้น้ำตาลเเลคโตสเเละกลุ่มคนที่รักสุขภาพสามารถทานผลิตภัณฑ์ของเราได้ ทางบริษัทของเราจึงใช้วัตถุดิบที่ระบุสรรพคุณชัดเจนเเละวัตถุดิบที่เจาะจงกลุ่มลูกค้า ซึ่งวัตถุดิบที่บริษัทเราเลือกใช้มีดังนี้
+            </p>
+        </section>
+
+        <section id="ingredients" class="content-card">
+            <h2>วัตถุดิบพรีเมียมที่เราเลือกใช้</h2>
+            <div class="ingredient-grid">
+                
+                <div class="ingredient-card">
+                    <div class="img-container">
+                        <img src="S__4431911.jpg" alt="นมเมจิ Lactose free 0% Fat">
+                    </div>
+                    <h3>1. นมเมจิ Lactose free 0% Fat</h3>
+                </div>
+                
+                <div class="ingredient-card">
+                    <div class="img-container">
+                        <img src="S__4431912.jpg" alt="สตอเบอร์รี่สด">
+                    </div>
+                    <h3>2. สตอเบอร์รี่สด</h3>
+                </div>
+
+                <div class="ingredient-card">
+                    <div class="img-container">
+                        <img src="S__4431913.jpg" alt="น้ำตาลหล่อฮังก๊วย">
+                    </div>
+                    <h3>3. น้ำตาลหล่อฮังก๊วย</h3>
+                </div>
+            </div>
+        </section>
+
+        <section id="benefits" class="content-card">
+            <h2>สรรพคุณสุดพิเศษ</h2>
+            
+            <div class="benefit-item">
+                <h3>1. สตรอเบอร์รี่ (Strawberry)</h3>
+                <ul>
+                    <li>อุดมด้วย วิตามิน C และสารต้านอนุมูลอิสระ ช่วยเสริมภูมิคุ้มกัน บำรุงผิวพรรณ และลดการอักเสบ</li>
+                    <li>มี ไฟเบอร์สูง ช่วยระบบขับถ่ายและควบคุมน้ำตาลในเลือด</li>
+                    <li>ช่วยลดความเสี่ยงโรคหัวใจและคอเลสเตอรอล</li>
+                </ul>
+            </div>
+
+            <div class="benefit-item">
+                <h3>2. น้ำตาลหล่อฮังก๊วย (Luo Han Guo / Monk Fruit Sweetener)</h3>
+                <ul>
+                    <li>ให้ความหวานจากธรรมชาติ 0 แคลอรี่ เหมาะกับผู้ป่วยเบาหวานหรือควบคุมน้ำหนัก</li>
+                    <li>มีสาร โมโกรไซด์ (Mogroside) ต้านอนุมูลอิสระ ช่วยลดการอักเสบ</li>
+                    <li>ไม่ทำให้ฟันผุ และช่วยบรรเทาอาการไอหรือระคายคอ</li>
+                </ul>
+            </div>
+
+            <div class="benefit-item">
+                <h3>3. นม Lactose Free Fat 0%</h3>
+                <ul>
+                    <li>เหมาะสำหรับผู้แพ้น้ำตาลแลคโตส ดื่มได้โดยไม่ท้องอืดหรือปวดท้อง</li>
+                    <li>ให้สารอาหารใกล้เคียงนมปกติ เช่น โปรตีน แคลเซียม วิตามิน B12 และ D</li>
+                    <li>แบบไขมัน 0% ช่วยลดพลังงานและเหมาะกับผู้ควบคุมน้ำหนัก</li>
+                </ul>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Blushy Berry. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
